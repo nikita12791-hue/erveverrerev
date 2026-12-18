@@ -135,7 +135,7 @@ export const LANDMARKS: LandmarkPoint[] = [
   { id: 'holosiiv_forest', label: 'Голосіївський ліс · Колиба', position: [48.0, 0.12, -660.0], yaw: Math.PI },
   { id: 'pinchuk_art', label: 'ПінчукАртЦентр (Бессарабка)', position: [-10.0, 0.12, -267.0], yaw: Math.PI },
   { id: 'zhytniy_market', label: 'Житній ринок (Поділ)', position: [-56.0, 0.12, 214.0], yaw: Math.PI },
-  { id: 'pushcha_tram', label: 'Трамвай №12 · Пуща-Водиця', position: [-112.0, 0.12, 256.0], yaw: Math.PI },
+  { id: 'pushcha_tram', label: 'Трамвай №12 · Пуща-Водиця', position: [-228.0, 0.12, 300.0], yaw: Math.PI },
 ];
 
 const NEW_METRO_STATIONS: Array<{
@@ -291,8 +291,8 @@ export function groundHeightAt(x: number, z: number, currentY = 0): number {
   if (x >= -72.0 && x <= -40.0 && z >= 186.0 && z <= 218.0 && currentY < 10.0) {
     return 0.12;
   }
-  // Pushcha-Vodytsia Tram Corridor
-  if (x >= -126.0 && x <= -108.0 && z >= 244.0 && z <= 428.0 && currentY < 10.0) {
+  // Pushcha-Vodytsia Tram Corridor (x=-234, z=292..428, completely clear of metro viaduct)
+  if (x >= -256.0 && x <= -224.0 && z >= 288.0 && z <= 432.0 && currentY < 10.0) {
     return 0.12;
   }
   // Kyoto Park (adjacent south of Art-Zavod Platforma)
@@ -1150,7 +1150,7 @@ export function getZoneInfo(
   if (x >= -72 && x <= -40 && z >= 186 && z <= 218) {
     return { name: 'Житній ринок на Подолі', elevation, atWork: false, inInterior: true, onBankRooftop: false };
   }
-  if (x >= -126 && x <= -108 && z >= 244 && z <= 428) {
+  if (x >= -256 && x <= -224 && z >= 288 && z <= 432) {
     return { name: 'Лісова траса трамвая №12 · Пуща-Водиця', elevation, atWork: false, inInterior: false, onBankRooftop: false };
   }
   if (y >= 2.2 && y <= 8.0 && x >= -24.5 && x <= -15.5 && z >= -549.0 && z <= -531.0) {
@@ -2212,7 +2212,7 @@ export function resolvePlayerCollisions(
     const onHolosiivWalk = x >= -26.0 && x <= 124.0 && z >= -764.0 && z <= -626.0;
     const onPinchukWalk = x >= -22.0 && x <= 2.0 && z >= -290.0 && z <= -264.0;
     const onZhytniyWalk = x >= -74.0 && x <= -38.0 && z >= 184.0 && z <= 220.0;
-    const onPushchaTramWalk = x >= -130.0 && x <= -106.0 && z >= 242.0 && z <= 430.0;
+    const onPushchaTramWalk = x >= -258.0 && x <= -222.0 && z >= 286.0 && z <= 434.0;
     const onObolonNorthBoardwalk = x >= 120.0 && x <= 206.0 && z >= 440.0 && z <= 448.0;
 
     if (

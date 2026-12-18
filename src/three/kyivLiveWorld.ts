@@ -83,28 +83,41 @@ export function buildKyivLiveWorld(params: LiveWorldParams): LiveWorldHandle {
   const garlandColors = [0xfacc15, 0xef4444, 0x38bdf8, 0x22c55e, 0xf472b6];
 
   // =========================================================================
-  // 1. WORKING RIDEABLE TRAM: ПОДОЛ -> ПУЩА-ВОДИЦЯ (x = -118, z: 248..424)
+  // 1. WORKING RIDEABLE TRAM: ПОДОЛ -> ПУЩА-ВОДИЦЯ (x = -234, z: 292..428)
+  //    Relocated completely clear (40+ m west) of the metro viaduct & stations!
   // =========================================================================
-  const tramX = -118;
-  const tramZMin = 248;
-  const tramZMax = 424;
+  const tramX = -234;
+  const tramZMin = 292;
+  const tramZMax = 428;
   const tramLen = tramZMax - tramZMin;
-  // Twin rails + wooden sleepers + overhead catenary poles & forest pines!
+  // Crushed gravel rail bed + wooden sleepers + twin steel rails + overhead catenary poles & forest pines!
+  const railBed = new THREE.Mesh(track(new THREE.BoxGeometry(3.6, 0.08, tramLen + 12)), mats.graniteMat);
+  railBed.position.set(tramX, 0.04, (tramZMin + tramZMax) * 0.5);
+  grp.add(railBed);
   [-0.78, 0.78].forEach((ox) => {
     const rail = new THREE.Mesh(track(new THREE.BoxGeometry(0.14, 0.16, tramLen + 12)), railMat);
-    rail.position.set(tramX + ox, 0.1, (tramZMin + tramZMax) * 0.5);
+    rail.position.set(tramX + ox, 0.12, (tramZMin + tramZMax) * 0.5);
     grp.add(rail);
   });
-  for (let z = tramZMin; z <= tramZMax; z += 16) {
+  for (let z = tramZMin - 4; z <= tramZMax + 4; z += 4) {
+    const sleeper = new THREE.Mesh(track(new THREE.BoxGeometry(2.4, 0.06, 0.36)), mats.warmWoodMat);
+    sleeper.position.set(tramX, 0.08, z);
+    grp.add(sleeper);
+  }
+  for (let z = tramZMin; z <= tramZMax; z += 17) {
     const pole = new THREE.Mesh(track(new THREE.CylinderGeometry(0.12, 0.15, 6.4, 6)), mats.darkIronMat);
     pole.position.set(tramX - 3.0, 3.2, z);
     const arm = new THREE.Mesh(track(new THREE.BoxGeometry(3.4, 0.12, 0.12)), mats.darkIronMat);
     arm.position.set(tramX - 1.4, 5.9, z);
     grp.add(pole, arm);
     // Pushcha-Vodytsia snowy pine avenue beside the tram rails!
-    addPine(tramX - 7.5, 0.0, z + 4, 1.3 + ((z / 16) % 2) * 0.35);
-    addPine(tramX + 7.2, 0.0, z - 4, 1.25 + ((z / 16) % 2) * 0.28);
+    addPine(tramX - 6.8, 0.0, z + 4, 1.3 + ((z / 17) % 2) * 0.3);
+    addPine(tramX + 7.2, 0.0, z - 4, 1.25 + ((z / 17) % 2) * 0.25);
   }
+  // Scenic pedestrian link from tram corridor west toward Babi Yar & Kirillivska Church (z = 368)
+  const babiTramLink = new THREE.Mesh(track(new THREE.BoxGeometry(19.0, 0.12, 6.2)), mats.graniteMat);
+  babiTramLink.position.set(tramX - 11.0, 0.06, 368);
+  grp.add(babiTramLink);
   const catWire = new THREE.Mesh(track(new THREE.BoxGeometry(0.05, 0.05, tramLen + 8)), railMat);
   catWire.position.set(tramX, 5.85, (tramZMin + tramZMax) * 0.5);
   grp.add(catWire);

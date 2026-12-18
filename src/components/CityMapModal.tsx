@@ -380,7 +380,7 @@ export function CityMapModal({
               {renderRect(-22, -760, 118, -630, '#163c2d', 8)}
               {renderRect(-18, -286, -2, -270, '#581c87', 3)}
               {renderRect(-70, 189, -42, 211, '#334155', 4)}
-              {renderRect(-120, 248, -116, 424, '#f59e0b', 1)}
+              {renderRect(-236, 292, -232, 428, '#f59e0b', 1)}
 
               {/* District Labels */}
               <text x={toSvg(115, -360)[0]} y={toSvg(115, -360)[1]} fill="#38bdf8" fontSize="11" opacity="0.55" fontWeight="700">ДНІПРО</text>
@@ -410,7 +410,7 @@ export function CityMapModal({
               <text x={toSvg(48, -695)[0]} y={toSvg(48, -695)[1]} fill="#86efac" fontSize="8.2" textAnchor="middle" fontWeight="700">Голосіїв. ліс</text>
               <text x={toSvg(-10, -278)[0]} y={toSvg(-10, -278)[1]} fill="#e879f9" fontSize="7.2" textAnchor="middle" fontWeight="700">Pinchuk</text>
               <text x={toSvg(-56, 200)[0]} y={toSvg(-56, 200)[1]} fill="#bae6fd" fontSize="7.4" textAnchor="middle" fontWeight="700">Житній</text>
-              <text x={toSvg(-122, 336)[0]} y={toSvg(-122, 336)[1]} fill="#fbbf24" fontSize="7.2" textAnchor="end" fontWeight="700">Трамвай 12</text>
+              <text x={toSvg(-238, 354)[0]} y={toSvg(-238, 354)[1]} fill="#fbbf24" fontSize="7.2" textAnchor="end" fontWeight="700">Трамвай 12</text>
 
               {/* Main Roads */}
               <g stroke="#3c4c63" strokeWidth="3.2" strokeLinecap="round">
